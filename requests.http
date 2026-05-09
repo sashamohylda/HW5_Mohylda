@@ -1,0 +1,101 @@
+### ============================================================
+### HW5 — Security, Logging & File Upload
+### ============================================================
+
+@baseUrl = http://localhost:3000
+@accessToken = YOUR_ACCESS_TOKEN_HERE
+
+### ── AUTH ──────────────────────────────────────────────────
+
+### 1. Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "username": "sasha", "password": "secret123", "name": "Sasha" }
+
+###
+
+### 2-11. Rate limit demo — надішли 11 разів щоб отримати 429
+### (повтори цей запит 11+ разів)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "username": "sasha", "password": "wrongpass" }
+
+###
+
+### 12. Login (correct)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "username": "sasha", "password": "secret123" }
+
+###
+
+### 13. Refresh token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{ "refreshToken": "PASTE_REFRESH_TOKEN_HERE" }
+
+###
+
+### 14. Get profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+###
+
+### 15. Logout
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{accessToken}}
+
+###
+
+### ── ANNOUNCEMENTS ──────────────────────────────────────────
+
+### 16. Get all (public)
+GET {{baseUrl}}/announcements
+
+###
+
+### 17. Create WITHOUT photo
+POST {{baseUrl}}/announcements
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "title": "Велосипед Trek", "description": "У відмінному стані, майже новий", "price": 8500 }
+
+###
+
+### 18. Create WITH photo (використовуй Postman або curl)
+### curl -X POST http://localhost:3000/announcements \
+###   -H "Authorization: Bearer YOUR_TOKEN" \
+###   -F "title=Велосипед" \
+###   -F "description=У відмінному стані тест" \
+###   -F "price=5000" \
+###   -F "image=@/path/to/photo.jpg"
+
+###
+
+### 19. Update with photo
+### curl -X PATCH http://localhost:3000/announcements/1 \
+###   -H "Authorization: Bearer YOUR_TOKEN" \
+###   -F "price=7000" \
+###   -F "image=@/path/to/photo.jpg"
+
+###
+
+### 20. Delete own
+DELETE {{baseUrl}}/announcements/1
+Authorization: Bearer {{accessToken}}
+
+###
+
+### 21. Delete without token (401)
+DELETE {{baseUrl}}/announcements/1
+
+###
+
+### 22. CORS test — запит з недозволеного origin
+### (відкрий в браузері консоль і виконай fetch з іншого порту)
